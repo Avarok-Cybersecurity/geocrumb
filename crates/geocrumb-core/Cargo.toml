@@ -1,0 +1,18 @@
+[package]
+name = "geocrumb-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "no_std core of geocrumb: geohash encoding, decoding and decimal text with the semantics of the Python package geohash2 1.1."
+keywords = ["geohash", "geo", "gis", "latitude", "longitude"]
+categories = ["science::geo", "no-std", "encoding"]
+include = ["src/**/*.rs", "Cargo.toml"]
+
+[dependencies]
+
+[dev-dependencies]
+proptest = "1"

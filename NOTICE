@@ -1,0 +1,17 @@
+geocrumb
+Copyright 2026 Thomas Braun
+
+Licensed under either of the Apache License, Version 2.0 (LICENSE-APACHE) or the MIT
+licence (LICENSE-MIT), at your option.
+
+geocrumb is an independent implementation of the public interface of the Python package
+geohash2 1.1. It was written in a clean room from a behavioural specification (docs/spec/,
+produced by a separate author from black-box observation of the installed package, its public
+documentation and the published description of the geohash algorithm) and the Python
+documentation.
+
+geocrumb contains no code from geohash2 (AGPL-3.0-or-later) or from any other copyleft work.
+Nobody who wrote geocrumb's code opened geohash2's source. docs/spec/SOURCES.md lists what the
+specification author read, including one source line an error traceback displayed. geohash2 is
+used only as a black-box oracle in differential tests and benchmarks, installed from PyPI when
+those run and never committed or shipped here.

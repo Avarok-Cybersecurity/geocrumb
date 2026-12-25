@@ -1,0 +1,48 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "geocrumb"
+version = "0.1.0"
+description = "Geohash encode and decode for Python, computed in Rust: a drop-in replacement for geohash2 1.1"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE"]
+authors = [{ name = "Thomas Braun" }]
+keywords = ["geohash", "geohash2", "gis", "geospatial", "latitude", "longitude", "coordinates", "encode", "decode", "rust"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://geocrumb.avarok.net"
+Repository = "https://github.com/Avarok-Cybersecurity/geocrumb"
+Documentation = "https://geocrumb.avarok.net/docs/"
+Changelog = "https://github.com/Avarok-Cybersecurity/geocrumb/blob/main/CHANGELOG.md"
+Issues = "https://github.com/Avarok-Cybersecurity/geocrumb/issues"
+
+[tool.maturin]
+manifest-path = "crates/geocrumb-py/Cargo.toml"
+python-source = "python"
+module-name = "geocrumb._geocrumb"
+features = ["pyo3/extension-module"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
