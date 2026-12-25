@@ -1,6 +1,8 @@
 """Replays every case of docs/spec/golden.jsonl, recorded from geohash2 1.1 on CPython 3.13.3."""
 
 import collections
+import decimal
+import importlib.util
 import json
 import pathlib
 import sys
@@ -33,11 +35,21 @@ def outcome(case):
         return (type(error).__module__, type(error).__name__, str(error), repr(list(error.args)))
 
 
+def python_decimal_nan_comparison():
+    """A CPython built without libmpdec falls back to its Python decimal, which words the same
+    exception differently. geohash2 passes the interpreter's own exception on, and so does geocrumb."""
+    with pytest.raises(decimal.InvalidOperation) as raised:
+        decimal.Decimal("NaN") < 0.0
+    return ("decimal", "InvalidOperation", str(raised.value), repr(list(raised.value.args)))
+
+
 def wanted(case):
     case = expected(case)
     if "raises" not in case:
         return repr(decode_value(case["result"]))
     raises = case["raises"]
+    if raises["module"] == "decimal" and importlib.util.find_spec("_decimal") is None:
+        return python_decimal_nan_comparison()
     return (raises["module"], raises["type"], raises["message"], repr(decode_value(raises["args"])))
 
 
