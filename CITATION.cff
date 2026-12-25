@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "geocrumb"
+abstract: >-
+  Geohash encoding and decoding for Python: an independent implementation of the geohash2 1.1
+  interface (encode, decode, decode_exactly) with the same results, from a Rust core.
+authors:
+  - family-names: "Braun"
+    given-names: "Thomas"
+version: "0.1.0"
+date-released: "2026-12-25"
+license: "MIT OR Apache-2.0"
+repository-code: "https://github.com/Avarok-Cybersecurity/geocrumb"
+url: "https://geocrumb.avarok.net"
+keywords:
+  - "geohash"
+  - "geohash2"
+  - "gis"
+  - "python"
+  - "rust"
+  - "drop-in-replacement"

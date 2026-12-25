@@ -24,7 +24,6 @@ cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-features
 maturin develop && python -m pytest -p no:cacheprovider tests
 bash scripts/guards.sh
-bash compat/run-upstream-suite.sh "$(mktemp -d)"
 ```
 
 Benchmarks (`bench/`) are optional for most changes; if you claim a speed-up, include the

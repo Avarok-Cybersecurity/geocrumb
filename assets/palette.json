@@ -1,9 +1,9 @@
 {
   "name": "geocrumb",
   "accent": { "light": "#4338ca", "dark": "#a5b4fc" },
-  "brand": { "light": "#9f1239", "dark": "#fda4af" },
+  "brand": { "light": "#15803d", "dark": "#86efac" },
   "mark": {
-    "light": { "a": "#4338ca", "b": "#9f1239" },
-    "dark": { "a": "#a5b4fc", "b": "#fda4af" }
+    "light": { "a": "#4338ca", "b": "#15803d" },
+    "dark": { "a": "#a5b4fc", "b": "#86efac" }
   }
 }

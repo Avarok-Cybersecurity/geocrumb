@@ -1,0 +1,43 @@
+# geocrumb
+
+> geocrumb is a Python library that encodes latitude and longitude to geohashes and decodes
+> geohashes back to coordinates. It is a drop-in replacement for the Python package geohash2 1.1:
+> the same three functions, the same decimal strings and the same exceptions. It is an independent
+> implementation with a Rust core.
+
+Package: geocrumb (import geocrumb); PyPI https://pypi.org/project/geocrumb/
+Version: 0.1.0
+License: MIT OR Apache-2.0
+Repository: https://github.com/Avarok-Cybersecurity/geocrumb
+Website: https://geocrumb.avarok.net
+Published by: Avarok Cybersecurity (https://github.com/Avarok-Cybersecurity)
+Python: CPython 3.10 or newer; Linux, macOS, Windows wheels; no runtime dependencies
+
+## Functions
+
+- encode(latitude, longitude, precision=12) -> str
+- decode(geohash) -> (latitude, longitude) as strings with the digits the cell supports
+- decode_exactly(geohash) -> (latitude, longitude, latitude error, longitude error) as floats
+
+## Migrating from geohash2
+
+Change the import; nothing else.
+
+    import geocrumb as geohash2   # was: import geohash2
+
+Differences a caller can notice are listed in docs/COMPAT.md (an infinite precision raises
+OverflowError instead of never returning; the functions are built-ins).
+
+## Speed (GitHub-hosted runner, 4 vCPUs, AMD EPYC 9V74, Python 3.13, median of 5 processes, per call)
+
+- encode, 12 characters: 122 ns vs geohash2 1.1 10.3 us (84.6x);
+- decode, 12 characters, to text: 334 ns vs 10.6 us (31.7x);
+- decode_exactly, 12 characters: 308 ns vs 9.29 us (30.2x);
+- encode with Decimal coordinates: 2.94 us vs 34.2 us (11.6x, the smallest gain).
+Raw data in bench/results/.
+
+## Docs
+
+- README: https://github.com/Avarok-Cybersecurity/geocrumb#readme
+- Compatibility, item by item: https://geocrumb.avarok.net/docs/compat/
+- Design: https://geocrumb.avarok.net/docs/design/

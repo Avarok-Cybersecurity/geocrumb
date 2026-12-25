@@ -1,0 +1,19 @@
+[package]
+name = "geocrumb-py"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "The PyO3 extension module of geocrumb (Python package `geocrumb`)."
+publish = false
+
+[lib]
+name = "_geocrumb"
+crate-type = ["cdylib"]
+
+[dependencies]
+geocrumb-core = { path = "../geocrumb-core", version = "0.1.0" }
+pyo3 = { version = "0.30", features = ["abi3-py310"] }

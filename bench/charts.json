@@ -1,0 +1,16 @@
+{
+  "name": "geocrumb",
+  "inputs": ["bench/results/2026-12-25-github-ubuntu-24.04-x64.jsonl"],
+  "docs": ["README.md", "docs/design/05-bench.md"],
+  "series": ["geocrumb", "geohash2", "python-geohash", "pygeohash"],
+  "workloads": [
+    { "id": "encode", "what": "`encode(lat, lon)`, 12 characters" },
+    { "id": "encode-5", "what": "`encode(lat, lon, 5)`" },
+    { "id": "decode", "what": "`decode(h)`, 12 characters, to text" },
+    { "id": "decode-5", "what": "`decode(h)`, 5 characters, to text" },
+    { "id": "decode-exactly", "what": "`decode_exactly(h)`, 12 characters, to floats" },
+    { "id": "encode-30", "what": "`encode(lat, lon, 30)`" },
+    { "id": "decode-30", "what": "`decode(h)`, 30 characters, to text" },
+    { "id": "encode-decimal", "what": "`encode` of two `Decimal`s, 12 characters" }
+  ]
+}

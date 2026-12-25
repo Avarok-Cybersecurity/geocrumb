@@ -11,7 +11,7 @@
 - [ ] Every tracked `.rs` file is still 250 lines or fewer
 - [ ] No panic in library code beyond the ones the API documents (index out of bounds, …)
 - [ ] No `unsafe` and no I/O (`#![forbid(unsafe_code)]` stays)
-- [ ] Differential tests against geohash2 1.1 and its own suite still pass, and new behaviour has a negative control
+- [ ] Recorded-behaviour and differential tests against geohash2 1.1 still pass, and new behaviour has a negative control
 - [ ] `CHANGELOG.md` updated under `[Unreleased]` if this changes observable behaviour
 - [ ] Title follows conventional commit style, e.g. `feat(dpq): pop_min_if`
 

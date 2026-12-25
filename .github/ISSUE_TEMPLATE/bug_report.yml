@@ -13,8 +13,8 @@ body:
     id: repro
     attributes:
       label: Minimal program
-      description: The shortest `main` or test that shows it.
-      render: rust
+      description: The shortest script that shows it.
+      render: python
     validations:
       required: true
   - type: input
@@ -24,13 +24,13 @@ body:
     validations:
       required: true
   - type: input
-    id: rustc
+    id: python
     attributes:
-      label: rustc --version
+      label: Python version and platform
     validations:
       required: true
   - type: textarea
     id: compat
     attributes:
       label: Behaviour in geohash2 1.1 (if known)
-      description: If this is a compatibility difference, what the original crate does.
+      description: If this is a compatibility difference, what geohash2 does.

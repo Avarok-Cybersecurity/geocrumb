@@ -1,0 +1,77 @@
+# GeoHarness's project-site generator (adapter project) reads this file: the values it cannot derive
+# from pyproject.toml, geoharness.toml, the generated .avarok/site.json or the committed benchmark
+# results. Reference: GeoHarness docs/project-sites.md.
+
+contact = "contact@avarok.net"
+manifest = "pyproject.toml"
+# Until geocrumb is on PyPI, .avarok/site.json lists no package; remove this when it does.
+installCommand = "pip install geocrumb"
+docsDirs = ["docs", "docs/design"]
+docsDescription = "The {name} documentation: item-by-item compatibility with {replaces.name} {replaces.version}, design notes, how identical results are proven and the benchmark method."
+homeCards = ["How it works", "What this does not prove"]
+
+[software]
+programmingLanguage = ["Python", "Rust"]
+applicationSubCategory = "Python library"
+
+[hero]
+headline = "The same geohashes as {replaces.name}, {stat1} faster."
+lede = "Geohash encoding and decoding for Python: the same encode, decode and decode_exactly as geohash2 1.1, down to the decimal strings and the exceptions. A Rust core that finds a cell in one step instead of bit by bit. MIT OR Apache-2.0."
+actions = [
+  { label = "Get started", href = "/#quick-start" },
+  { label = "See the benchmarks", href = "/#benchmarks" },
+]
+migration = [
+  "- import geohash2",
+  "+ import geocrumb as geohash2",
+]
+
+[[stats]]
+label = "faster encoding"
+sub = "{ours} vs {theirs} ns per call · geohash2 1.1 · 12 characters"
+from = { file = "bench/results/2026-12-25-github-ubuntu-24.04-x64.jsonl", key = "contender", where = { workload = "encode" }, metric = "ns", ours = "geocrumb", theirs = "geohash2", better = "lower" }
+
+[[stats]]
+label = "faster decoding to text"
+sub = "{ours} vs {theirs} ns per call · 12 characters"
+from = { file = "bench/results/2026-12-25-github-ubuntu-24.04-x64.jsonl", key = "contender", where = { workload = "decode" }, metric = "ns", ours = "geocrumb", theirs = "geohash2", better = "lower" }
+
+[[stats]]
+label = "recorded geohash2 calls replayed"
+sub = "strings, floats, exception types and messages, checked in CI on every change"
+value = "30,301"
+
+[bench]
+file = "bench/results/2026-12-25-github-ubuntu-24.04-x64.jsonl"
+key = "contender"
+where = { workload = "encode" }
+metric = "ns"
+title = "encode(lat, lon), 12 characters"
+caption = "Median of {runs} processes on a GitHub-hosted runner ({machine}), Python {python}. Raw data is committed; the chart is generated from it."
+unit = "nanoseconds per call, lower is better"
+rows = [
+  { match = "geocrumb", label = "geocrumb 0.1.0", ours = true },
+  { match = "geohash2", label = "geohash2 1.1", ours = false },
+  { match = "python-geohash", label = "python-geohash 0.9.2", ours = false },
+  { match = "pygeohash", label = "pygeohash 3.6.0", ours = false },
+]
+
+[[nav]]
+label = "Docs"
+href = "/docs/"
+
+[[nav]]
+label = "Benchmarks"
+href = "/#benchmarks"
+
+[[nav]]
+label = "Compatibility"
+href = "/docs/compat/"
+
+[[nav]]
+label = "GitHub"
+href = "{repo}"
+
+[[nav]]
+label = "PyPI"
+href = "{registry}"
