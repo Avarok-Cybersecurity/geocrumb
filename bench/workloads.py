@@ -12,7 +12,7 @@ import contenders
 CALLS = 100_000
 SEED = 20261225
 EVERY = contenders.NAMES
-TEXT = ("geocrumb", "geohash2")  # the two whose API has this call or accepts this input
+TEXT = ("geocrumb", "geohash2")  # only these two return this result for this call
 ALPHABET = "0123456789bcdefghjkmnpqrstuvwxyz"
 
 
@@ -72,6 +72,6 @@ WORKLOADS: Dict[str, Workload] = {
     "decode-exactly": Workload(EVERY, hashes(12), decode_exactly),
     "encode-30": Workload(TEXT, points, encode_at(30)),
     "decode-30": Workload(TEXT, hashes(30), decode),
-    "encode-decimal": Workload(TEXT, decimal_points, encode_default),
+    "encode-decimal": Workload(EVERY, decimal_points, encode_default),
 }
 NAMES = tuple(WORKLOADS)
